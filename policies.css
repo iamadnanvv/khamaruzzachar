@@ -1,0 +1,70 @@
+body.policy-open { overflow: hidden; }
+
+.policy-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: clamp(.75rem, 3vw, 2rem);
+  background: rgba(31, 24, 21, .62);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .24s ease, visibility .24s ease;
+}
+.policy-modal[hidden] { display: none; }
+.policy-modal.is-open { opacity: 1; visibility: visible; }
+.policy-dialog {
+  width: min(100%, 700px);
+  max-height: min(86vh, 760px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border-color, #e7d7c6);
+  border-radius: var(--radius-lg, 28px);
+  background: var(--surface, #fffdf9);
+  box-shadow: var(--shadow-lg, 0 28px 60px rgba(47,31,28,.18));
+  transform: translateY(18px) scale(.98);
+  transition: transform .24s cubic-bezier(.2,.8,.2,1);
+}
+.policy-modal.is-open .policy-dialog { transform: translateY(0) scale(1); }
+.policy-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem clamp(1rem, 4vw, 1.75rem);
+  border-bottom: 1px solid var(--border-color, #e7d7c6);
+  background: linear-gradient(180deg, #f9f2ea, #f0e7dc);
+}
+.policy-modal-header h2 { color: var(--brown-dark, #2f1f1c); font-size: clamp(1.7rem, 5vw, 2.2rem); }
+.policy-close {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--border-color, #e7d7c6);
+  border-radius: 50%;
+  background: var(--surface, #fffdf9);
+  color: var(--brown-dark, #2f1f1c);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.policy-close:hover { color: var(--maroon, #7c1f1f); }
+.policy-modal-body { padding: clamp(1.1rem, 4vw, 1.8rem); overflow-y: auto; overscroll-behavior: contain; }
+.policy-modal-body h3 { margin: 1.25rem 0 .4rem; color: var(--green-accent, #355c3a); font-size: 1.35rem; }
+.policy-modal-body h3:first-child { margin-top: 0; }
+.policy-modal-body p, .policy-modal-body li { color: var(--text-muted, #665651); }
+.policy-modal-body p + p { margin-top: .75rem; }
+.policy-modal-body ul { margin: .5rem 0 .75rem 1.25rem; }
+.policy-links { display: flex; flex-wrap: wrap; gap: .55rem 1.15rem; margin-top: 1rem; }
+.site-footer .policy-links a { color: rgba(255,255,255,.82); text-decoration: none; font-size: .9rem; }
+.site-footer .policy-links a:hover, .site-footer .policy-links a:focus-visible { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 520px) {
+  .policy-modal { padding: .55rem; }
+  .policy-dialog { max-height: 92dvh; border-radius: 18px; }
+  .policy-modal-header { padding: .85rem 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .policy-modal, .policy-dialog { transition: none; }
+}
